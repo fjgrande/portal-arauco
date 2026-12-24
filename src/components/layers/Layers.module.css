@@ -1,0 +1,366 @@
+.grp {
+  border-left: 5px solid var(--group-color, #1F5F7A);
+  margin: 0 0 10px;
+  background: var(--foam);
+  border-radius: 0 8px 8px 0;
+}
+
+.grpHeader {
+  margin: 0;
+  font: 600 1.08rem/1 var(--cond);
+  letter-spacing: 0.02em;
+}
+
+.grpToggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: 0;
+  padding: 10px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.chev {
+  transition: transform 0.15s;
+  display: inline-block;
+}
+
+.chevClosed {
+  transform: rotate(-90deg);
+}
+
+.countBadge {
+  margin-left: auto;
+  font: 500 0.78rem var(--font);
+  color: var(--ink-2);
+}
+
+.layerList {
+  list-style: none;
+  margin: 0;
+  padding: 0 6px 8px;
+}
+
+.osmBar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 6px;
+  padding: 0 2px;
+  font-size: 0.8rem;
+  color: var(--ink-2);
+  flex-wrap: wrap;
+}
+
+.lyr {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  margin: 0 0 6px;
+  padding: 7px 8px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 7px;
+}
+
+.label {
+  flex: 1 1 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.checkbox {
+  accent-color: var(--sea);
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin: 0;
+}
+
+.layerName {
+  flex: 1;
+  min-width: 0;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: transparent;
+  flex: none;
+  margin-left: 24px;
+}
+
+.dotLoading {
+  background: var(--warn);
+  animation: pulse 1s infinite;
+}
+
+.dotOk {
+  background: var(--ok);
+}
+
+.dotWarn {
+  background: var(--warn);
+}
+
+.dotError {
+  background: var(--err);
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.tag {
+  font-size: 0.72rem;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--foam);
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.actionsRight {
+  margin-left: auto;
+  display: flex;
+  gap: 4px;
+}
+
+.ib {
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 2px 7px;
+  cursor: pointer;
+  font-size: 0.78rem;
+  color: var(--ink-2);
+}
+
+.ib:hover {
+  border-color: var(--sea);
+  color: var(--sea);
+}
+
+.ibDanger:hover {
+  border-color: var(--err);
+  color: var(--err);
+}
+
+.extraOp {
+  margin-top: 7px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.82rem;
+  color: var(--ink-2);
+}
+
+.range {
+  flex: 1;
+  accent-color: var(--sea);
+}
+
+.msg {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: var(--err);
+}
+
+.wmsManualBox {
+  margin-top: 6px;
+  padding: 6px;
+  border-radius: 5px;
+  background: #fff8e8;
+  border: 1px solid #e3c57a;
+  font-size: 0.78rem;
+  color: #5a4410;
+}
+
+.wmsManualRow {
+  display: flex;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.wmsManualInput {
+  flex: 1;
+  padding: 3px 6px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+}
+
+.extraInfo {
+  margin-top: 7px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--line);
+  font-size: 0.82rem;
+  color: var(--ink-2);
+}
+
+.dl {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 3px 8px;
+  margin: 2px 0;
+}
+
+.dl dt {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.dl dd {
+  margin: 0;
+  word-break: break-word;
+}
+
+.dl a {
+  color: var(--sea);
+}
+
+/* Modal + Agregar capa personalizada */
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 35, 45, 0.55);
+  z-index: 2500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modalCard {
+  background: var(--surface);
+  border-radius: 10px;
+  width: min(520px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--line);
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: var(--sea);
+  color: #fff;
+}
+
+.modalHeader h3 {
+  margin: 0;
+  font: 600 1.2rem var(--cond);
+}
+
+.modalClose {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  color: #fff;
+  border-radius: 5px;
+  padding: 3px 8px;
+  cursor: pointer;
+}
+
+.modalTabs {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+  background: var(--foam);
+}
+
+.modalTabBtn {
+  flex: 1;
+  padding: 10px;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  color: var(--ink-2);
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+}
+
+.modalTabBtnActive {
+  color: var(--sea);
+  border-bottom-color: var(--sea);
+  background: var(--surface);
+}
+
+.modalBody {
+  padding: 14px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+}
+
+.field span {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.field input[type='text'],
+.field input[type='url'],
+.field select {
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.fieldRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.dropBox {
+  border: 2px dashed var(--line);
+  border-radius: 8px;
+  padding: 18px 12px;
+  text-align: center;
+  background: var(--foam);
+  color: var(--ink-2);
+}
+
+.dropBoxOver {
+  border-color: var(--sea);
+  background: #e6f2f6;
+}
+
+.primaryBtn {
+  background: var(--sea);
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  padding: 9px 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primaryBtn:hover {
+  background: var(--sea-dark);
+}

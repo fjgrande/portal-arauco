@@ -1,0 +1,694 @@
+/* Contenedor general de Preparar impresión */
+.printLayoutRoot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 375px;
+  height: calc(100vh - 58px);
+  max-height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: #cfd9dc;
+}
+
+.workspaceViewport {
+  position: relative;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px;
+}
+
+.zoomToolbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(23, 49, 59, 0.9);
+  color: #fff;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.zoomToolbar button {
+  background: rgba(255, 255, 255, 0.16);
+  border: 0;
+  color: #fff;
+  border-radius: 4px;
+  padding: 2px 7px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Hoja de papel a escala real */
+.sheetScaleWrapper {
+  transform-origin: top center;
+  transition: transform 0.15s ease-out;
+}
+
+.paperSheet {
+  background: #ffffff;
+  color: #17313b;
+  box-shadow: 0 10px 34px rgba(15, 35, 45, 0.28);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  user-select: none;
+}
+
+.sheetInnerFrame {
+  flex: 1;
+  border: 2px solid #17313b;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #fff;
+}
+
+/* TitleBlock (3 columnas balanceadas 1fr - centro - 1fr para centrado exacto) */
+.titleBlock {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 1.5fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 9px 14px;
+  border-bottom: 2px solid #17313b;
+  background: #ffffff;
+}
+
+.logoGroupLeft,
+.logoGroupRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.logoGroupLeft {
+  justify-content: flex-start;
+}
+
+.logoGroupRight {
+  justify-content: flex-end;
+}
+
+.logoSlot {
+  max-height: 42px;
+  max-width: 112px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  flex-shrink: 1;
+  display: block;
+}
+
+.titleTexts {
+  text-align: center;
+  min-width: 0;
+}
+
+.titleTexts h2 {
+  margin: 0;
+  font: 700 1.4rem/1.12 var(--cond);
+  letter-spacing: 0.02em;
+  color: #17313b;
+  text-transform: uppercase;
+}
+
+.titleTexts p {
+  margin: 3px 0 0;
+  font-size: 0.82rem;
+  color: #4a5f67;
+}
+
+.titleBlockPortrait {
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 1.35fr) minmax(0, 1fr);
+  gap: 8px;
+  padding: 8px 10px;
+}
+
+.titleBlockPortrait .logoSlot {
+  max-height: 33px;
+  max-width: 80px;
+}
+
+.titleBlockPortrait .titleTexts h2 {
+  font-size: 1.2rem;
+}
+
+.titleBlockPortrait .titleTexts p {
+  font-size: 0.76rem;
+}
+
+/* Área central del mapa con margen para CoordinateGrid */
+.mapAreaOuter {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.mapAreaWithGrid {
+  padding: 18px 22px;
+  background: #ffffff;
+}
+
+.mapViewportFrame {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+  border: 1.5px solid #17313b;
+  overflow: hidden;
+}
+
+/* CoordinateGrid */
+.gridOverlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 650;
+}
+
+.gridLineV {
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  width: 0;
+  border-left: 1px dashed rgba(23, 49, 59, 0.24);
+}
+
+.gridLineH {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  height: 0;
+  border-top: 1px dashed rgba(23, 49, 59, 0.24);
+}
+
+.gridLabelTop,
+.gridLabelBottom {
+  position: absolute;
+  transform: translateX(-50%);
+  font-size: 9.5px;
+  font-weight: 600;
+  color: #17313b;
+  font-family: var(--cond);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.gridLabelTop {
+  top: 3px;
+}
+
+.gridLabelBottom {
+  bottom: 3px;
+}
+
+.gridLabelLeft,
+.gridLabelRight {
+  position: absolute;
+  font-size: 9.5px;
+  font-weight: 600;
+  color: #17313b;
+  font-family: var(--cond);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.gridLabelLeft {
+  left: 2px;
+  transform: translateY(-50%) rotate(-90deg);
+  transform-origin: center;
+}
+
+.gridLabelRight {
+  right: 2px;
+  transform: translateY(-50%) rotate(90deg);
+  transform-origin: center;
+}
+
+/* NorthArrow */
+.northArrow {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 700;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #17313b;
+  border-radius: 6px;
+  padding: 5px 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+}
+
+/* ScaleBarWidget */
+.scaleWidget {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  z-index: 700;
+  background: rgba(255, 255, 255, 0.93);
+  border: 1px solid #17313b;
+  border-radius: 5px;
+  padding: 6px 10px;
+  pointer-events: none;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+}
+
+.scaleRatio {
+  font: 600 0.72rem var(--cond);
+  color: #17313b;
+  margin-bottom: 3px;
+  letter-spacing: 0.02em;
+}
+
+.scaleBarTrack {
+  display: flex;
+  height: 7px;
+  border: 1px solid #17313b;
+}
+
+.scaleLabels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #17313b;
+  margin-top: 2px;
+}
+
+/* InsetMapWidget (Arrastrable y Redimensionable) */
+.insetWidget {
+  position: absolute;
+  z-index: 720;
+  background: #fff;
+  border: 1.5px solid #17313b;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+}
+
+.insetHeader {
+  background: #17313b;
+  color: #fff;
+  font: 600 0.72rem/1.2 var(--cond);
+  padding: 4px 7px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  cursor: grab;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  touch-action: none;
+}
+
+.insetHeader:active {
+  cursor: grabbing;
+}
+
+.insetGripHint {
+  opacity: 0.75;
+  font-size: 0.75rem;
+}
+
+.insetBody {
+  flex: 1;
+  position: relative;
+  min-height: 0;
+}
+
+.insetResizeHandle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 17px;
+  height: 17px;
+  z-index: 800;
+  cursor: nwse-resize;
+  background: linear-gradient(135deg, transparent 45%, #17313b 45%, #17313b 58%, transparent 58%, transparent 72%, #17313b 72%);
+  background-color: rgba(255, 255, 255, 0.85);
+  border-top-left-radius: 3px;
+  touch-action: none;
+}
+
+/* LegendWidget */
+.legendWidget {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 700;
+  max-width: 320px;
+  max-height: 68%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1.5px solid #17313b;
+  border-radius: 4px;
+  padding: 8px 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.legendTitle {
+  margin: 0 0 6px;
+  font: 700 0.85rem var(--cond);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-bottom: 1px solid #d3dddf;
+  padding-bottom: 3px;
+  color: #17313b;
+}
+
+.legendGrid {
+  display: grid;
+  gap: 6px 12px;
+}
+
+.legendRow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.74rem;
+  line-height: 1.25;
+  color: #17313b;
+}
+
+.wmsLegendImg {
+  display: block;
+  max-width: 100%;
+  max-height: 150px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  margin: 2px 0 2px 4px;
+  background: #ffffff;
+  border-radius: 2px;
+}
+
+/* MetadataFooter */
+.metaFooter {
+  display: grid;
+  grid-template-columns: 2fr 1.2fr 1.1fr;
+  border-top: 2px solid #17313b;
+  background: #f8fbfb;
+  font-size: 0.71rem;
+  line-height: 1.32;
+}
+
+.metaCell {
+  padding: 6px 10px;
+  border-right: 1px solid #17313b;
+}
+
+.metaCell:last-child {
+  border-right: 0;
+}
+
+.metaCell strong {
+  display: block;
+  font: 700 0.73rem var(--cond);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #1f5f7a;
+  margin-bottom: 1px;
+}
+
+/* PrintSidebar (panel derecho con scroll vertical real y tarjetas sin compresión) */
+.printSidebar {
+  background: var(--surface);
+  border-left: 1px solid var(--line);
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 14px 40px;
+}
+
+.sideSection {
+  flex-shrink: 0;
+  height: auto;
+  overflow: visible;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 11px 12px;
+  background: var(--foam);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.sideSection h3 {
+  margin: 0;
+  font: 600 1.04rem var(--cond);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ctrlField {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.82rem;
+  min-width: 0;
+  width: 100%;
+}
+
+.ctrlField span {
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.ctrlField input[type='text'],
+.ctrlField input[type='range'],
+.ctrlField select,
+.ctrlField textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.ctrlField input[type='text'],
+.ctrlField select,
+.ctrlField textarea {
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  font-size: 0.84rem;
+}
+
+.ctrlRow2 {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  width: 100%;
+}
+
+.logoControlsCol {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  overflow: visible;
+}
+
+.logoSlotBox {
+  flex-shrink: 0;
+  height: auto;
+  overflow: visible;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+}
+
+.logoSlotBoxHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.logoPreviewStrip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 28px;
+  padding: 4px 6px;
+  background: var(--foam);
+  border-radius: 4px;
+}
+
+.logoThumb {
+  max-height: 26px;
+  max-width: 72px;
+  object-fit: contain;
+}
+
+.uploadLabelBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  color: var(--sea);
+  border: 1px solid var(--sea);
+  border-radius: 5px;
+  padding: 4px 9px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.uploadLabelBtn:hover {
+  background: var(--foam);
+}
+
+.checkRow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.checkRow input {
+  accent-color: var(--sea);
+  width: 16px;
+  height: 16px;
+}
+
+.exportBtnRow {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  width: 100%;
+}
+
+.exportPrimary {
+  width: 100%;
+  min-width: 0;
+  background: var(--sea);
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  padding: 9px 8px;
+  font-weight: 600;
+  font-size: 0.83rem;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.exportPrimary:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.exportPrintBtn {
+  width: 100%;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-weight: 600;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.corsAlert {
+  background: #fff6e0;
+  color: #5a4410;
+  border: 1px solid #e3c57a;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 0.79rem;
+  line-height: 1.38;
+}
+
+.presetPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.presetPill {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 3px 7px;
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+
+.presetPill:hover {
+  border-color: var(--sea);
+  color: var(--sea);
+}
+
+@media (max-width: 980px) {
+  .printLayoutRoot {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+  }
+
+  .printSidebar {
+    max-height: 44vh;
+    border-left: 0;
+    border-top: 2px solid var(--sea);
+  }
+}
+
+@media print {
+  .printLayoutRoot {
+    display: block !important;
+    background: #fff !important;
+    height: auto !important;
+  }
+
+  .workspaceViewport {
+    padding: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  .sheetScaleWrapper {
+    transform: none !important;
+  }
+
+  .paperSheet {
+    box-shadow: none !important;
+    margin: 0 !important;
+  }
+}

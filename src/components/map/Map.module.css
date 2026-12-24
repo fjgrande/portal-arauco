@@ -1,0 +1,147 @@
+.mapMain {
+  position: relative;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.mapContainer {
+  width: 100%;
+  height: 100%;
+  background: #dfe7e8;
+}
+
+/* BasemapSwitcher */
+.bmCard {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 800;
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 7px 10px;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.25);
+  font-size: 0.82rem;
+  border: 1px solid var(--line);
+}
+
+.bmTitle {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.bmOption {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 1.5px 0;
+}
+
+/* CoordsBar */
+.coordsBar {
+  position: absolute;
+  right: 10px;
+  bottom: 24px;
+  z-index: 800;
+  background: rgba(255, 255, 255, 0.92);
+  color: #17313b;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.77rem;
+  pointer-events: none;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* AttributeTable Drawer */
+.drawer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 42%;
+  min-height: 200px;
+  z-index: 950;
+  background: var(--surface);
+  border-top: 3px solid var(--sea);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.drawerBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--line);
+  background: var(--foam);
+}
+
+.drawerBar strong {
+  font: 600 1.05rem var(--cond);
+}
+
+.drawerSelect,
+.drawerSearch {
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--surface);
+  font-size: 0.84rem;
+}
+
+.drawerCount {
+  color: var(--ink-2);
+  font-size: 0.83rem;
+}
+
+.drawerBody {
+  flex: 1;
+  overflow: auto;
+}
+
+.drawerEmpty {
+  padding: 18px;
+  color: var(--ink-2);
+  font-size: 0.88rem;
+}
+
+.attrTable {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.8rem;
+}
+
+.attrTable th,
+.attrTable td {
+  text-align: left;
+  padding: 5px 7px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.attrTable th {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  font-weight: 600;
+  z-index: 1;
+  border-bottom: 2px solid var(--line);
+}
+
+.attrRow {
+  cursor: pointer;
+}
+
+.attrRow:hover td {
+  background: var(--foam);
+}

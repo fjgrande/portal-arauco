@@ -1,0 +1,396 @@
+@import 'leaflet/dist/leaflet.css';
+
+:root {
+  --ink: #17313B;
+  --ink-2: #4A5F67;
+  --sea: #1F5F7A;
+  --sea-dark: #16465B;
+  --foam: #F2F6F6;
+  --surface: #FFFFFF;
+  --line: #D3DDDF;
+  --buoy: #E3A72F;
+  --coral: #C8553D;
+  --ok: #3D8B5A;
+  --warn: #D39A22;
+  --err: #C8553D;
+  --font: 'Barlow', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --cond: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --side: 370px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--foam);
+  font-size: 14.5px;
+  line-height: 1.45;
+  overflow: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--buoy);
+  outline-offset: 2px;
+}
+
+/* Controles personalizados Leaflet topleft (Información 'i' e Inicio / Casita) */
+.leaflet-ctrl-custom a.leaflet-identify-link,
+.leaflet-ctrl-custom a.leaflet-home-link {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  color: #17313b;
+  background-color: #ffffff;
+  transition: background-color 0.12s ease;
+}
+
+.leaflet-ctrl-custom a.leaflet-identify-link {
+  font-family: Georgia, serif;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.leaflet-ctrl-custom a.leaflet-identify-link.active {
+  background-color: var(--buoy) !important;
+  color: #2a2000 !important;
+}
+
+.leaflet-ctrl-custom a.leaflet-home-link:hover,
+.leaflet-ctrl-custom a.leaflet-identify-link:not(.active):hover {
+  background-color: #f4f4f4;
+}
+
+/* Marcadores vectoriales de alto contraste y Marcadores OSM */
+.vec-pt-marker {
+  border-radius: 50%;
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 0 0 1px rgba(15, 32, 42, 0.58), 0 1.5px 3.5px rgba(0, 0, 0, 0.36);
+  box-sizing: border-box;
+  transition: transform 0.12s ease;
+}
+
+.vec-pt-marker:hover {
+  transform: scale(1.18);
+}
+
+/* Etiquetado fijo de capas vectoriales (ocultable por zoom y arrastrable manualmente) */
+.hide-fixed-labels .map-fixed-label-root {
+  display: none !important;
+}
+
+.map-fixed-label-root {
+  position: relative;
+  width: 0;
+  height: 0;
+}
+
+.map-fixed-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: rgba(255, 255, 255, 0.92);
+  color: #17313b;
+  font: 600 11px/1.25 var(--font);
+  padding: 1px 5px;
+  border-radius: 3px;
+  border: 1px solid rgba(23, 49, 59, 0.24);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+  white-space: nowrap;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  max-width: 210px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.map-fixed-label:hover {
+  background: #ffffff;
+  border-color: #1f5f7a;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+}
+
+.map-fixed-label:active {
+  cursor: grabbing;
+}
+
+.osm-ic {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  line-height: 1;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.leaflet-popup-content {
+  font-family: var(--font);
+  font-size: 0.84rem;
+  margin: 10px 12px;
+  max-height: 300px;
+  overflow: auto;
+}
+
+.pp h4 {
+  margin: 0 0 4px;
+  font: 600 1rem var(--cond);
+  color: #1F5F7A;
+}
+
+.pp .sub {
+  margin: -2px 0 5px;
+  color: #4A5F67;
+}
+
+.pp table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.8rem;
+}
+
+.pp td {
+  padding: 3px 5px;
+  border-bottom: 1px solid #e4ecee;
+  vertical-align: top;
+}
+
+.pp td:first-child {
+  font-weight: 600;
+  color: #4A5F67;
+  white-space: nowrap;
+}
+
+.pp .links {
+  margin: 7px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.pp .links a {
+  color: #1F5F7A;
+  font-weight: 600;
+}
+
+.pp + .pp {
+  margin-top: 10px;
+  border-top: 1px solid #ddd;
+  padding-top: 8px;
+}
+
+/* Ficha estilizada azul oscuro para Atractivos turísticos - Arauco */
+.atractivo-ficha-popup .leaflet-popup-content-wrapper {
+  background: #0f3a60;
+  color: #eef4fb;
+  border-radius: 6px;
+  padding: 0;
+  box-shadow: 0 6px 22px rgba(4, 26, 61, 0.5);
+  border: 1px solid rgba(124, 196, 242, 0.35);
+}
+
+.atractivo-ficha-popup .leaflet-popup-tip {
+  background: #0f3a60;
+}
+
+.atractivo-ficha-popup .leaflet-popup-content {
+  margin: 0;
+  max-height: none;
+  width: 345px !important;
+}
+
+.atractivo-ficha-popup a.leaflet-popup-close-button {
+  color: #eef4fb !important;
+  font-size: 20px;
+  top: 7px;
+  right: 7px;
+}
+
+.af-card {
+  font-family: var(--font);
+  color: #eef4fb;
+}
+
+.af-head {
+  padding: 11px 34px 9px 14px;
+  background: #072a5c;
+  border-bottom: 1px solid rgba(124, 196, 242, 0.32);
+  border-radius: 6px 6px 0 0;
+}
+
+.af-code {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.74rem;
+  color: #a9bfd9;
+}
+
+.af-cat {
+  display: inline-block;
+  font-size: 0.69rem;
+  font-weight: 700;
+  color: #ffffff;
+  padding: 1px 7px;
+  border-radius: 3px;
+}
+
+.af-prop {
+  display: inline-block;
+  font-size: 0.67rem;
+  font-weight: 700;
+  background: #f2c94c;
+  color: #041a3d;
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+.af-head h2 {
+  margin: 4px 0 0;
+  font: 600 1.08rem/1.22 var(--cond);
+  letter-spacing: 0.01em;
+  color: #ffffff;
+}
+
+.af-body {
+  max-height: min(50vh, 360px);
+  overflow-y: auto;
+  padding: 10px 14px 12px;
+}
+
+.af-fig {
+  margin: 0 0 8px;
+}
+
+.af-fig img {
+  width: 100%;
+  max-height: 175px;
+  object-fit: cover;
+  display: block;
+  border-radius: 4px;
+  margin-bottom: 4px;
+}
+
+.af-fig figcaption {
+  font-size: 0.72rem;
+  color: #a9bfd9;
+  line-height: 1.3;
+}
+
+.af-nofoto {
+  font-size: 0.74rem;
+  color: #a9bfd9;
+  border: 1px dashed rgba(124, 196, 242, 0.35);
+  border-radius: 4px;
+  padding: 6px 8px;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.af-meta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  margin-bottom: 6px;
+}
+
+.af-meta td {
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(124, 196, 242, 0.18);
+  vertical-align: top;
+}
+
+.af-meta td:first-child {
+  color: #a9bfd9;
+  width: 86px;
+  font-weight: 600;
+}
+
+.af-body h3 {
+  font: 700 0.78rem/1.2 var(--cond);
+  color: #7cc4f2;
+  margin: 9px 0 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.af-body p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.42;
+  color: #eef4fb;
+}
+
+.af-links {
+  margin-top: 10px;
+  padding-top: 7px;
+  border-top: 1px solid rgba(124, 196, 242, 0.22);
+}
+
+.af-links a {
+  color: #7cc4f2;
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-decoration: none;
+}
+
+.af-links a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .atractivo-ficha-popup .leaflet-popup-content {
+    width: 280px !important;
+  }
+}
+
+/* Impresión nativa @media print */
+@media print {
+  body {
+    background: #fff !important;
+    overflow: visible !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-workspace-scroll {
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #fff !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  .print-sheet-frame {
+    box-shadow: none !important;
+    margin: 0 !important;
+    transform: none !important;
+    border: none !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}
